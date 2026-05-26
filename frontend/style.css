@@ -1,0 +1,74 @@
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-accent: #334155;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --error-red: #ef4444;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background-color: var(--bg-primary); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+
+.auth-container { width: 100%; max-width: 420px; padding: 20px; }
+.auth-box { background-color: var(--bg-secondary); padding: 40px 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); text-align: center; }
+.auth-box h2 { font-size: 28px; margin-bottom: 8px; }
+.auth-box p { color: var(--text-muted); font-size: 14px; margin-bottom: 30px; }
+.input-group { text-align: left; margin-bottom: 20px; }
+label { display: block; font-size: 12px; text-transform: uppercase; margin-bottom: 6px; color: var(--text-muted); }
+input[type="email"], input[type="password"] { width: 100%; padding: 12px 16px; background-color: var(--bg-primary); border: 1px solid var(--bg-accent); border-radius: 6px; color: var(--text-main); font-size: 15px; }
+button { width: 100%; padding: 14px; background-color: var(--accent-blue); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+button:hover { background-color: #2563eb; }
+.secondary-btn { background-color: var(--bg-accent); border: 1px solid #475569; }
+.secondary-btn:hover { background-color: #475569; }
+.auth-toggle { margin-top: 25px; }
+#toggle-link { color: var(--accent-blue); cursor: pointer; font-weight: 600; }
+
+.dashboard-container { width: 100%; max-width: 1250px; min-height: 100vh; padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; background-color: var(--bg-secondary); padding: 20px 30px; border-radius: 10px; }
+.dashboard-header h2 { font-size: 22px; }
+#logout-btn { width: auto; padding: 10px 20px; font-size: 14px; }
+.dashboard-grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; flex: 1; }
+.panel { background-color: var(--bg-secondary); border-radius: 10px; padding: 25px; display: flex; flex-direction: column; }
+.panel h3 { margin-bottom: 10px; font-size: 18px; }
+.panel-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+.upload-box input { width: 100%; padding: 10px; background: var(--bg-primary); border: 1px dashed var(--bg-accent); border-radius: 6px; color: var(--text-main); margin-bottom: 12px; }
+.divider { border: 0; border-top: 1px solid var(--bg-accent); margin: 25px 0; }
+
+.doc-list-container { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
+.empty-notice, .workspace-placeholder { color: var(--text-muted); text-align: center; margin: auto; font-style: italic; font-size: 14px; }
+.doc-item { background-color: var(--bg-primary); border: 1px solid var(--bg-accent); padding: 15px; border-radius: 6px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+.doc-item.selected { border-color: var(--accent-blue); }
+.doc-info h4 { font-size: 14px; word-break: break-all; }
+.doc-info span { font-size: 11px; color: var(--text-muted); }
+.doc-actions { display: flex; gap: 8px; }
+.doc-actions button { padding: 8px; font-size: 12px; margin: 0; }
+.gen-btn { background-color: var(--accent-green); }
+.gen-btn:hover { background-color: #059669; }
+.del-btn { background-color: transparent; border: 1px solid var(--error-red); color: var(--error-red); }
+
+.study-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--bg-accent); padding-bottom: 10px; }
+.tab-btn { width: auto; background: transparent; color: var(--text-muted); padding: 8px 16px; font-size: 15px; border-radius: 4px; }
+.tab-btn.active { color: var(--text-main); background-color: var(--bg-accent); font-weight: bold; }
+.study-workspace-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+
+.flashcard-wrapper { width: 100%; max-width: 500px; height: 280px; perspective: 1000px; cursor: pointer; margin-bottom: 20px; }
+.flashcard-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.4s; }
+.flashcard-wrapper.flipped .flashcard-inner { transform: rotateY(180deg); }
+.card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 25px; text-align: center; font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.card-front { background-color: var(--bg-accent); border-left: 5px solid var(--accent-blue); }
+.card-back { background-color: #1e293b; border-left: 5px solid var(--accent-green); transform: rotateY(180deg); }
+.card-counter { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+.deck-controls { display: flex; gap: 15px; width: 100%; max-width: 300px; }
+
+.quiz-container { width: 100%; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; max-height: 60vh; padding: 10px; }
+.quiz-question-block { background-color: var(--bg-primary); border: 1px solid var(--bg-accent); padding: 20px; border-radius: 8px; }
+.quiz-question-block h4 { font-size: 15px; margin-bottom: 12px; }
+.quiz-options-list { display: flex; flex-direction: column; gap: 8px; }
+.option-row { background-color: var(--bg-secondary); border: 1px solid var(--bg-accent); padding: 12px; border-radius: 6px; font-size: 14px; cursor: pointer; }
+.option-row.correct { background-color: rgba(16, 185, 129, 0.2) !important; border-color: var(--accent-green) !important; }
+.option-row.wrong { background-color: rgba(239, 68, 68, 0.2) !important; border-color: var(--error-red) !important; }
+
+.error-banner { background-color: rgba(239, 68, 68, 0.15); border: 1px solid var(--error-red); color: #fca5a5; padding: 12px; border-radius: 6px; font-size: 14px; margin-top: 10px; }
+.hidden { display: none !important; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo-area">
+                <h2>AI Study Assistant</h2>
+                <p>Welcome to your study control center</p>
+            </div>
+            <button id="logout-btn" class="secondary-btn">Sign Out</button>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="panel upload-panel">
+                <h3>1. Upload Materials</h3>
+                <p class="panel-desc">Add a PDF or TXT document to process plain text extraction.</p>
+                
+                <form id="upload-form" class="upload-box">
+                    <input type="file" id="file-input" accept=".pdf,.txt" required>
+                    <button type="submit">Upload & Extract</button>
+                </form>
+
+                <div id="upload-error" class="error-banner hidden"></div>
+
+                <hr class="divider">
+
+                <h3>Your Documents</h3>
+                <div id="document-list" class="doc-list-container">
+                    <p class="empty-notice">No documents uploaded yet.</p>
+                </div>
+            </section>
+
+            <section class="panel study-panel">
+                <div class="study-tabs">
+                    <button id="tab-flashcards" class="tab-btn active">Flashcards Deck</button>
+                    <button id="tab-quiz" class="tab-btn">Multiple Choice Quiz</button>
+                </div>
+
+                <div id="study-workspace" class="study-workspace-content">
+                    <p class="workspace-placeholder">Select or generate content for a document on the left to start studying.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
